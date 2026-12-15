@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Posebne vroče čokolade | Kavarna Magnus, Nazarje</title>
+<meta name="description" content="Posebne vroče čokolade v Kavarni Magnus v Nazarjah: Snickers, lešnikova, Raffaello in pistacijeva.">
+<style>
+@font-face{font-family:Fraunces;font-weight:600;font-display:swap;src:url(fonts/fraunces-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:Fraunces;font-weight:600;font-display:swap;src:url(fonts/fraunces-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:Figtree;font-weight:400;font-display:swap;src:url(fonts/figtree-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:Figtree;font-weight:400;font-display:swap;src:url(fonts/figtree-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:Figtree;font-weight:600;font-display:swap;src:url(fonts/figtree-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:Figtree;font-weight:600;font-display:swap;src:url(fonts/figtree-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:400 1.125rem/1.65 Figtree,system-ui,sans-serif;background:#102a33;color:#fff8ee}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+a:focus-visible{outline:3px solid #ffd27a;outline-offset:4px}
+h1,h2,.logo{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.05}
+.wrap{width:min(1100px,100% - 40px);margin:auto}
+header{padding:24px 0}
+.logo{font-size:1.8rem;text-decoration:none}
+.logo img{height:56px;width:auto}
+.hero{text-align:center;padding-top:32px}
+h1{font-size:clamp(2.6rem,8vw,5.5rem)}
+.hero p{max-width:34rem;margin:20px auto 0;color:#cfe0e2}
+.slider{padding:16px 0 48px}
+.stage{position:relative;overflow:hidden;height:calc(clamp(420px,72vh,720px) + 64px);touch-action:pan-y}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-decoration:none;opacity:0;visibility:hidden;transform:translateX(100%);transition:transform .8s cubic-bezier(.7,0,.2,1),opacity .8s,visibility 0s .8s}
+.slide.on{opacity:1;visibility:visible;transform:none;transition:transform .8s cubic-bezier(.7,0,.2,1),opacity .8s}
+.slide.out{transform:translateX(-100%);transition:transform .8s cubic-bezier(.7,0,.2,1),opacity .8s,visibility 0s .8s}
+.slide.jump{transition:none}
+.slide img{height:clamp(420px,72vh,720px);width:100%;object-fit:contain}
+.slide span{font:600 2.2rem/1.2 Fraunces,Georgia,serif;margin-top:8px}
+.ctrl{display:flex;justify-content:center;gap:12px;margin-top:20px}
+button{font:600 1rem Figtree,system-ui,sans-serif;color:inherit;background:none;border:1px solid #fff8;border-radius:99px;min-width:48px;height:48px;padding:0 18px;cursor:pointer}
+button:focus-visible{outline:3px solid #ffd27a;outline-offset:3px}
+.promo{padding:24px 0 72px}
+.card{display:grid;grid-template-columns:1fr 1.15fr;gap:24px;align-items:center;padding:56px 48px;border-radius:36px;overflow:hidden;background:radial-gradient(circle at 75% 55%,#ffb347,transparent 55%),linear-gradient(130deg,#4a1608,#a3470f);border:1px solid #fff3;box-shadow:0 30px 70px #0008}
+.promo h2{font-size:clamp(2.6rem,5.5vw,4.6rem);text-wrap:balance}
+.copy p{margin-top:20px;max-width:28rem}
+.copy a{display:inline-block;margin-top:28px;padding:14px 30px;border-radius:99px;background:#fff8ee;color:#4a1608;font-weight:600;text-decoration:none}
+.copy small{display:block;margin-top:16px}
+.cups{display:flex;align-items:flex-end;padding:0 4%}
+.cups img{width:34%;margin:0 -4%;filter:drop-shadow(0 20px 18px #0008)}
+.cups img:nth-child(2),.cups img:nth-child(3){position:relative;z-index:1;width:40%}
+@media(max-width:800px){.card{grid-template-columns:1fr;text-align:center;padding:40px 20px}.copy p{margin-inline:auto}}
+.drink{background:var(--bg);padding:72px 0}
+.drink .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.drink img{width:min(430px,100%);margin:auto;filter:drop-shadow(0 28px 24px #0007)}
+.drink:nth-of-type(odd) img{order:2}
+h2{font-size:clamp(2.4rem,5.5vw,4.2rem)}
+.drink p{margin-top:20px;max-width:30rem}
+ul{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+li{border:1px solid #fff8;border-radius:99px;padding:4px 16px;font-size:.95rem}
+footer{padding:56px 0;text-align:center}
+footer p+p{margin-top:12px;color:#cfe0e2;font-size:1rem}
+@media(max-width:700px){
+.stage{height:calc(min(125vw,66vh) + 64px)}
+.slide img{height:min(125vw,66vh)}
+.drink{padding:48px 0}
+.drink .wrap{grid-template-columns:1fr;gap:28px;text-align:center}
+.drink:nth-of-type(odd) img{order:0}
+.drink img{width:min(320px,85%)}
+.drink p{margin-inline:auto}
+ul{justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.slide,.slide.on,.slide.out{transition:none}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <!-- LOGO: besedilo "Magnus" zamenjaj z <img src="img/logo.png" alt="Kavarna Magnus"> -->
+  <a class="logo" href="#">Magnus</a>
+</header>
+<main>
+<div class="hero wrap">
+  <h1>Posebne vroče čokolade</h1>
+  <p>Štirje okusi za hladne dni. Izberi svojega in si vzemi čas zanj.</p>
+  <div class="slider" role="region" aria-roledescription="vrtiljak" aria-label="Okusi vročih čokolad">
+    <div class="stage">
+<a class="slide" href="#snickers"><img src="img/snickers.webp" alt="" width="720" height="1080"><span>Snickers</span></a>
+<a class="slide" href="#lesnik"><img src="img/lesnik.webp" alt="" width="720" height="1080"><span>Lešnikova</span></a>
+<a class="slide" href="#raffaello"><img src="img/raffaello.webp" alt="" width="720" height="1080"><span>Raffaello</span></a>
+<a class="slide" href="#pistacija"><img src="img/pistacija.webp" alt="" width="720" height="1080"><span>Pistacijeva</span></a>
+    </div>
+    <div class="ctrl">
+      <button type="button" data-prev aria-label="Prejšnji okus">‹</button>
+      <button type="button" data-play></button>
+      <button type="button" data-next aria-label="Naslednji okus">›</button>
+    </div>
+  </div>
+</div>
+<aside class="promo" aria-labelledby="h-promo">
+  <div class="wrap">
+    <div class="card">
+      <div class="copy">
+        <h2 id="h-promo">4 okusi. 5. je naša.</h2>
+        <p>Od hrustljavega Snickersa do nežnega Raffaella. Poskusi vse štiri posebne čokolade in peta, po tvoji izbiri, gre na naš račun.</p>
+        <a href="#snickers">Odkrij okuse</a>
+        <small>Akcija traja do 28. 2. 2027.</small>
+      </div>
+      <div class="cups" role="img" aria-label="Snickers, lešnikova, Raffaello in pistacijeva vroča čokolada"><img src="img/lesnik.webp" alt="" width="720" height="1080" loading="lazy"><img src="img/snickers.webp" alt="" width="720" height="1080" loading="lazy"><img src="img/pistacija.webp" alt="" width="720" height="1080" loading="lazy"><img src="img/raffaello.webp" alt="" width="720" height="1080" loading="lazy"></div>
+    </div>
+  </div>
+</aside>
+<section class="drink" id="snickers" style="--bg:#70350b" aria-labelledby="h-snickers">
+  <div class="wrap">
+    <img src="img/snickers.webp" alt="Vroča čokolada Snickers v steklenem kozarcu s smetano" width="720" height="1080" loading="lazy">
+    <div>
+      <h2 id="h-snickers">Snickers</h2>
+      <p>Snickers vroča čokolada s smetano, karamelnim prelivom, hrustljavimi koščki in arašidi.</p>
+      <ul><li>Snickers</li><li>Karamela</li><li>Arašidi</li></ul>
+    </div>
+  </div>
+</section>
+<section class="drink" id="lesnik" style="--bg:#3d170f" aria-labelledby="h-lesnik">
+  <div class="wrap">
+    <img src="img/lesnik.webp" alt="Vroča čokolada Lešnikova v steklenem kozarcu s smetano" width="720" height="1080" loading="lazy">
+    <div>
+      <h2 id="h-lesnik">Lešnikova</h2>
+      <p>Polna čokoladna skodelica pod smetano, s praženimi lešniki in čokoladnim posipom.</p>
+      <ul><li>Lešniki</li><li>Čokoladni posip</li><li>Smetana</li></ul>
+    </div>
+  </div>
+</section>
+<section class="drink" id="raffaello" style="--bg:#8c1622" aria-labelledby="h-raffaello">
+  <div class="wrap">
+    <img src="img/raffaello.webp" alt="Vroča čokolada Raffaello v steklenem kozarcu s smetano" width="720" height="1080" loading="lazy">
+    <div>
+      <h2 id="h-raffaello">Raffaello</h2>
+      <p>Nežna bela vroča čokolada s smetano in ostružki bele čokolade, z okusom po kokosu.</p>
+      <ul><li>Bela čokolada</li><li>Kokos</li><li>Smetana</li></ul>
+    </div>
+  </div>
+</section>
+<section class="drink" id="pistacija" style="--bg:#3c4a1d" aria-labelledby="h-pistacija">
+  <div class="wrap">
+    <img src="img/pistacija.webp" alt="Vroča čokolada Pistacijeva v steklenem kozarcu s smetano" width="720" height="1080" loading="lazy">
+    <div>
+      <h2 id="h-pistacija">Pistacijeva</h2>
+      <p>Kremasta bela vroča čokolada s pistacijo, smetano in sesekljanimi pistacijami.</p>
+      <ul><li>Pistacija</li><li>Bela čokolada</li><li>Smetana</li></ul>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="wrap">
+  <p>Kavarna Magnus, Savinjska cesta 4, Nazarje</p>
+  <p>Za informacije o alergenih vprašajte naše osebje.</p>
+</footer>
+<script>
+(()=>{
+  const box=document.querySelector('.slider'),stage=box.querySelector('.stage'),
+    slides=[...box.querySelectorAll('.slide')],play=box.querySelector('[data-play]');
+  let i=0,timer,hover=false,x=null,swiped=false,
+    paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  slides[0].classList.add('on');
+  function go(dir){
+    const old=slides[i];
+    i=(i+dir+slides.length)%slides.length;
+    const cur=slides[i];
+    // novo sliko brez animacije postavimo na pravo stran
+    cur.classList.add('jump');cur.classList.remove('out');
+    cur.style.transform=`translateX(${dir*100}%)`;
+    cur.offsetWidth;
+    cur.classList.remove('jump');cur.style.transform='';
+    slides.forEach(s=>s.classList.remove('on','out'));
+    cur.classList.add('on');
+    old.style.transform=`translateX(${-dir*100}%)`;
+    old.classList.add('out');
+    setTimeout(()=>old.style.transform='',800);
+  }
+  function run(){
+    clearInterval(timer);
+    if(!paused&&!hover&&!document.hidden)timer=setInterval(()=>go(1),2000);
+    play.textContent=paused?'Predvajaj':'Ustavi';
+  }
+  box.querySelector('[data-prev]').onclick=()=>{go(-1);run()};
+  box.querySelector('[data-next]').onclick=()=>{go(1);run()};
+  play.onclick=()=>{paused=!paused;run()};
+  stage.onpointerenter=e=>{if(e.pointerType==='mouse'){hover=true;run()}};
+  stage.onpointerleave=e=>{if(e.pointerType==='mouse'){hover=false;run()}};
+  stage.onpointerdown=e=>{x=e.clientX;swiped=false};
+  stage.onpointerup=e=>{
+    if(x!==null&&Math.abs(e.clientX-x)>40){swiped=true;go(e.clientX<x?1:-1);run()}
+    x=null;
+  };
+  stage.onclick=e=>{if(swiped)e.preventDefault()};
+  stage.ondragstart=e=>e.preventDefault();
+  document.addEventListener('visibilitychange',run);
+  run();
+})();
+</script>
+</body>
+</html>
